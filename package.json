@@ -2,11 +2,11 @@
   "name": "personal_reis",
   "version": "1.0.0",
   "description": "Site para o Reis",
-  "main": "tailwind.config.js",
+  "private": true,
   "scripts": {
     "dev": "tailwindcss -i ./src/input.css -o ./public/style.css --watch",
     "build:css": "tailwindcss -i ./src/input.css -o ./public/style.css --minify",
-    "build:js": "node -e \"const fs=require('fs');fs.mkdirSync('public/js',{recursive:true});fs.copyFileSync('src/js/main.js','public/js/main.js')\"",
+    "build:js": "esbuild src/js/main.js --minify --outfile=public/js/main.js --allow-overwrite",
     "build": "npm run build:css && npm run build:js"
   },
   "keywords": [],
@@ -14,6 +14,7 @@
   "license": "GPL-3.0",
   "devDependencies": {
     "@tailwindcss/cli": "^4.3.3",
+    "esbuild": "^0.28.1",
     "tailwindcss": "^4.3.3"
   }
 }
