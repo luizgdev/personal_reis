@@ -63,3 +63,15 @@
         fill: currentColor;
     }
 }
+
+/* Respeita usuários que preferem menos movimento */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    .animate-float,
+    .animate-pulse {
+        animation: none;
+    }
+}

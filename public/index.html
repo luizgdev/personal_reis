@@ -140,7 +140,7 @@
         <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
             <!-- Logo e nome -->
             <div class="flex items-center gap-4" data-aos="fade-down">
-                <img class="h-10 md:h-12 w-auto" src="./images/logo.webp" alt="Rino Logo" width="1014" height="1200">
+                <img class="h-10 md:h-12 w-auto" src="./images/logo.webp" alt="" width="1014" height="1200">
                 <span class="font-bold text-xl tracking-tight">Personal Reis</span>
             </div>
 
@@ -213,8 +213,8 @@
                 </div>
 
                 <div class="relative z-10 animate-float flex justify-center">
-                    <img src="./images/logo.webp" alt="Personal Reis Logo" width="1014" height="1200"
-                        fetchpriority="high" class="w-[80%] md:w-full h-auto object-contain drop-shadow-2xl">
+                    <img src="./images/logo.webp" alt="Mascote do Personal Reis: rinoceronte musculoso" width="1014"
+                        height="1200" fetchpriority="high" class="w-[80%] md:w-full h-auto object-contain drop-shadow-2xl">
                 </div>
             </div>
         </div>
@@ -619,7 +619,8 @@
                 <h2 class="font-sans font-bold text-3xl md:text-4xl lg:text-5xl">O que os alunos dizem</h2>
             </div>
 
-            <div class="relative max-w-5xl mx-auto" data-aos="fade-up" data-aos-delay="200">
+            <div class="relative max-w-5xl mx-auto" role="region" aria-roledescription="carrossel"
+                aria-label="Depoimentos de alunos" data-aos="fade-up" data-aos-delay="200">
                 <!-- Navigation Buttons -->
                 <!-- Navigation Buttons -->
                 <button id="prev-btn"
@@ -730,15 +731,15 @@
 
                 <!-- Pagination -->
                 <div class="flex justify-center gap-3 mt-8">
-                    <div data-index="0"
+                    <button type="button" data-index="0" aria-label="Ver depoimento 1"
                         class="pagination-dot w-3 h-3 rounded-full bg-brand-primary cursor-pointer transition-all duration-300 hover:scale-125">
-                    </div>
-                    <div data-index="1"
+                    </button>
+                    <button type="button" data-index="1" aria-label="Ver depoimento 2"
                         class="pagination-dot w-3 h-3 rounded-full bg-white/20 cursor-pointer transition-all duration-300 hover:scale-125 hover:bg-white/40">
-                    </div>
-                    <div data-index="2"
+                    </button>
+                    <button type="button" data-index="2" aria-label="Ver depoimento 3"
                         class="pagination-dot w-3 h-3 rounded-full bg-white/20 cursor-pointer transition-all duration-300 hover:scale-125 hover:bg-white/40">
-                    </div>
+                    </button>
                 </div>
             </div>
         </div>
@@ -757,13 +758,13 @@
                 <div
                     class="bg-brand-surface/50 backdrop-blur-xs border border-white/5 rounded-2xl overflow-hidden transition-all duration-300 hover:border-white/10">
                     <button class="w-full flex justify-between items-center p-6 text-left focus:outline-hidden group"
-                        aria-expanded="true" onclick="toggleFAQ(this)">
+                        aria-expanded="true" aria-controls="faq-content-1">
                         <span class="font-bold text-lg md:text-xl group-hover:text-brand-primary transition-colors">Como
                             funciona o acompanhamento?</span>
-                        <span
-                            class="icon text-brand-primary text-2xl transition-transform duration-300 rotate-45">+</span>
+                        <span aria-hidden="true"
+                            class="faq-icon text-brand-primary text-2xl transition-transform duration-300 rotate-45">+</span>
                     </button>
-                    <div class="content overflow-hidden transition-all duration-500 ease-in-out"
+                    <div id="faq-content-1" class="content overflow-hidden transition-all duration-500 ease-in-out"
                         style="max-height: 1000px; opacity: 1;">
                         <div class="px-6 pb-6 text-gray-400 leading-relaxed">
                             <p class="mb-3">Eu vou montar um treino personalizado para você, tudo baseado na sua
@@ -794,13 +795,14 @@
                 <div
                     class="bg-brand-surface/50 backdrop-blur-xs border border-white/5 rounded-2xl overflow-hidden transition-all duration-300 hover:border-white/10">
                     <button class="w-full flex justify-between items-center p-6 text-left focus:outline-hidden group"
-                        aria-expanded="false" onclick="toggleFAQ(this)">
+                        aria-expanded="false" aria-controls="faq-content-2">
                         <span
                             class="font-bold text-lg md:text-xl group-hover:text-brand-primary transition-colors">Quanto
                             tempo dura o programa?</span>
-                        <span class="icon text-brand-primary text-2xl transition-transform duration-300">+</span>
+                        <span aria-hidden="true"
+                            class="faq-icon text-brand-primary text-2xl transition-transform duration-300">+</span>
                     </button>
-                    <div class="content overflow-hidden transition-all duration-500 ease-in-out"
+                    <div id="faq-content-2" class="content overflow-hidden transition-all duration-500 ease-in-out"
                         style="max-height: 0px; opacity: 0;">
                         <div class="px-6 pb-6 text-gray-400 leading-relaxed">
                             <p>O plano tem duração ideal entre 4 e 6 semanas, mas o acompanhamento é contínuo. A cada
@@ -814,12 +816,13 @@
                 <div
                     class="bg-brand-surface/50 backdrop-blur-xs border border-white/5 rounded-2xl overflow-hidden transition-all duration-300 hover:border-white/10">
                     <button class="w-full flex justify-between items-center p-6 text-left focus:outline-hidden group"
-                        aria-expanded="false" onclick="toggleFAQ(this)">
+                        aria-expanded="false" aria-controls="faq-content-3">
                         <span class="font-bold text-lg md:text-xl group-hover:text-brand-primary transition-colors">Como
                             saber qual exercício fazer?</span>
-                        <span class="icon text-brand-primary text-2xl transition-transform duration-300">+</span>
+                        <span aria-hidden="true"
+                            class="faq-icon text-brand-primary text-2xl transition-transform duration-300">+</span>
                     </button>
-                    <div class="content overflow-hidden transition-all duration-500 ease-in-out"
+                    <div id="faq-content-3" class="content overflow-hidden transition-all duration-500 ease-in-out"
                         style="max-height: 0px; opacity: 0;">
                         <div class="px-6 pb-6 text-gray-400 leading-relaxed">
                             <p>Todos os exercícios possuem vídeos demonstrativos no YouTube. Além disso, você pode me
@@ -839,7 +842,7 @@
                 <!-- Brand -->
                 <div class="col-span-1 md:col-span-2 lg:col-span-1">
                     <div class="flex items-center gap-3 mb-6">
-                        <img src="./images/logo.webp" alt="Logo" width="1014" height="1200"
+                        <img src="./images/logo.webp" alt="" width="1014" height="1200"
                             class="h-10 w-auto grayscale opacity-80 hover:grayscale-0 hover:opacity-100 transition-all duration-300"
                             loading="lazy">
                         <span class="font-bold text-xl">Personal Reis</span>
@@ -849,12 +852,12 @@
                         sua melhor versão.
                     </p>
                     <div class="flex gap-4">
-                        <a href="https://www.instagram.com/personalreis/" target="_blank"
+                        <a href="https://www.instagram.com/personalreis/" target="_blank" rel="noopener noreferrer"
                             class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-white hover:bg-brand-primary hover:scale-110 transition-all duration-300"
                             aria-label="Instagram">
                             <svg class="icon text-xl" aria-hidden="true"><use href="#i-logo-instagram"/></svg>
                         </a>
-                        <a href="https://www.youtube.com/@personalreis" target="_blank"
+                        <a href="https://www.youtube.com/@personalreis" target="_blank" rel="noopener noreferrer"
                             class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-white hover:bg-brand-primary hover:scale-110 transition-all duration-300"
                             aria-label="YouTube">
                             <svg class="icon text-xl" aria-hidden="true"><use href="#i-logo-youtube"/></svg>

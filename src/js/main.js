@@ -23,9 +23,11 @@ function initSlider() {
             if (i === index) {
                 slide.classList.remove("opacity-0", "pointer-events-none");
                 slide.classList.add("opacity-100");
+                slide.setAttribute("aria-hidden", "false");
             } else {
                 slide.classList.remove("opacity-100");
                 slide.classList.add("opacity-0", "pointer-events-none");
+                slide.setAttribute("aria-hidden", "true");
             }
         });
 
@@ -102,34 +104,38 @@ function initSlider() {
 // --- FAQ ---
 
 function initFAQ() {
-    window.toggleFAQ = function (button) {
-        const content = button.nextElementSibling;
-        const icon = button.querySelector('.icon');
-        const isExpanded = button.getAttribute('aria-expanded') === 'true';
+    const buttons = document.querySelectorAll('#perguntas button[aria-expanded]');
 
-        // Close all other FAQs
-        document.querySelectorAll('#perguntas .content').forEach(c => {
-            if (c !== content) {
+    buttons.forEach(button => {
+        button.addEventListener('click', () => {
+            const content = button.nextElementSibling;
+            const icon = button.querySelector('.faq-icon');
+            const isExpanded = button.getAttribute('aria-expanded') === 'true';
+
+            // Close all other FAQs
+            buttons.forEach(other => {
+                if (other === button) return;
+                const c = other.nextElementSibling;
                 c.style.maxHeight = '0px';
                 c.style.opacity = '0';
-                c.previousElementSibling.setAttribute('aria-expanded', 'false');
-                c.previousElementSibling.querySelector('.icon').classList.remove('rotate-45');
+                other.setAttribute('aria-expanded', 'false');
+                other.querySelector('.faq-icon').classList.remove('rotate-45');
+            });
+
+            // Toggle current
+            if (isExpanded) {
+                content.style.maxHeight = '0px';
+                content.style.opacity = '0';
+                button.setAttribute('aria-expanded', 'false');
+                icon.classList.remove('rotate-45');
+            } else {
+                content.style.maxHeight = content.scrollHeight + 'px';
+                content.style.opacity = '1';
+                button.setAttribute('aria-expanded', 'true');
+                icon.classList.add('rotate-45');
             }
         });
-
-        // Toggle current
-        if (isExpanded) {
-            content.style.maxHeight = '0px';
-            content.style.opacity = '0';
-            button.setAttribute('aria-expanded', 'false');
-            icon.classList.remove('rotate-45');
-        } else {
-            content.style.maxHeight = content.scrollHeight + 'px';
-            content.style.opacity = '1';
-            button.setAttribute('aria-expanded', 'true');
-            icon.classList.add('rotate-45');
-        }
-    };
+    });
 }
 
 
@@ -183,6 +189,7 @@ document.addEventListener('DOMContentLoaded', () => {
         once: true,
         offset: 100,
         easing: 'ease-out-cubic',
+        disable: window.matchMedia('(prefers-reduced-motion: reduce)').matches,
     });
 
     // Initialize WhatsApp buttons
