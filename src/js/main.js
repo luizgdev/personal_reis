@@ -134,6 +134,26 @@ function initFAQ() {
 
 
 
+// --- Video Facade ---
+// O iframe do YouTube (~1 MB de JS) só é carregado quando o usuário clica no vídeo.
+
+function initVideoFacade() {
+    document.querySelectorAll('.js-video-facade').forEach(button => {
+        button.addEventListener('click', () => {
+            const videoId = button.dataset.videoId;
+            const iframe = document.createElement('iframe');
+            iframe.className = 'absolute top-0 left-0 w-full h-full';
+            iframe.src = `https://www.youtube.com/embed/${videoId}?autoplay=1`;
+            iframe.title = 'Vídeo de apresentação do Personal Reis';
+            iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+            iframe.allowFullscreen = true;
+            button.replaceChildren(iframe);
+        }, { once: true });
+    });
+}
+
+
+
 function redirectToWhatsApp(type = 'join') {
     let numero = '5561998605658';
     let mensagem = 'Olá, vim do site e gostaria de fechar minha montagem dos treinos!';
@@ -155,6 +175,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     initSlider();
     initFAQ();
+    initVideoFacade();
 
     // Initialize AOS
     AOS.init({
