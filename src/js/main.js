@@ -160,14 +160,13 @@ function initVideoFacade() {
 
 
 
-function redirectToWhatsApp(type = 'join') {
-    let numero = '5561998605658';
-    let mensagem = 'Olá, vim do site e gostaria de fechar minha montagem dos treinos!';
-
-    if (type === 'info') {
-        numero = '5561994149780';
-        mensagem = 'Olá, vim do site do Personal Reis e gostaria de mais informações!';
-    }
+// Abre o WhatsApp com mensagem personalizada pelo plano clicado (data-plan),
+// ou com a mensagem genérica nos CTAs fora da seção de preços.
+function redirectToWhatsApp(plan) {
+    const numero = '5561998605658';
+    const mensagem = plan
+        ? `Olá! Vim do site e quero começar no plano *${plan}*. Pode me passar os próximos passos?`
+        : 'Olá, vim do site e gostaria de fechar minha montagem dos treinos!';
 
     const url = `https://wa.me/${numero}?text=${encodeURIComponent(mensagem)}`;
     window.open(url, '_blank');
@@ -194,6 +193,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Initialize WhatsApp buttons
     document.querySelectorAll('.js-whatsapp-join').forEach(btn => {
-        btn.addEventListener('click', () => redirectToWhatsApp('join'));
+        btn.addEventListener('click', () => redirectToWhatsApp(btn.dataset.plan));
     });
 });
