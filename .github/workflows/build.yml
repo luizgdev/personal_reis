@@ -1,0 +1,31 @@
+name: Build check
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build
+        run: npm run build
+
+      # public/ é o diretório publicado e fica commitado no repo.
+      # Se o build gerar algo diferente do que está commitado,
+      # alguém editou src/ e esqueceu de rodar npm run build.
+      - name: Verify committed build output is up to date
+        run: git diff --exit-code -- public
