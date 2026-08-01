@@ -13,6 +13,7 @@
   "author": "",
   "license": "GPL-3.0",
   "devDependencies": {
-    "tailwindcss": "^3.4.17"
+    "@tailwindcss/cli": "^4.3.3",
+    "tailwindcss": "^4.3.3"
   }
 }

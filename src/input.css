@@ -1,6 +1,55 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Plus Jakarta Sans', sans-serif;
+  --font-outfit: Outfit, sans-serif;
+  --font-anton: Anton, sans-serif;
+  --font-oxanium: Oxanium, sans-serif;
+
+  --color-brand-dark: #0a0a0a;
+  --color-brand-surface: #121212;
+  --color-brand-primary: #a50044;
+  --color-brand-accent: #db0030;
+  --color-brand-blue: #004d98;
+  --color-brand-yellow: #edba00;
+  --color-brand-gray: #909090;
+  --color-brand-glow: #ff2332;
+
+  --background-image-mesh-radial: radial-gradient(
+    circle at 50% 50%,
+    var(--tw-gradient-stops)
+  );
+
+  --animate-float: float 6s ease-in-out infinite;
+
+  @keyframes float {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-20px);
+    }
+  }
+}
+
+/*
+  The default border color has changed to `currentcolor` in Tailwind CSS v4,
+  so we've added these compatibility styles to make sure everything still
+  looks the same as it did with Tailwind CSS v3.
+
+  If we ever want to remove these styles, we need to add an explicit border
+  color utility to any element that depends on these defaults.
+*/
+@layer base {
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--color-gray-200, currentcolor);
+  }
+}
 
 @layer base {
     html {
