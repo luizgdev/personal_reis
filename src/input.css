@@ -53,3 +53,13 @@
         scroll-behavior: smooth;
     }
 }
+
+/* Ícones do sprite SVG inline: dimensionados pelo font-size do elemento */
+@layer components {
+    .icon {
+        display: inline-block;
+        width: 1em;
+        height: 1em;
+        fill: currentColor;
+    }
+}
