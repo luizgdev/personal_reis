@@ -174,10 +174,46 @@ function redirectToWhatsApp(plan) {
 
 
 
+// --- Reajuste de preços agendado ---
+// A seção de preços declara o instante da virada em data-price-change-at
+// (ISO com fuso -03:00, horário de Brasília). A partir desse instante:
+//   - elementos com data-price-new passam a exibir o texto novo;
+//   - elementos com data-price-notice (avisos do reajuste) são removidos.
+// Se a página estiver aberta na hora da virada, a troca acontece na hora.
+// Depois que o workflow agendado fixa os preços no HTML, esses atributos
+// somem e esta função não faz nada.
+
+function applyNewPrices() {
+    document.querySelectorAll('[data-price-new]').forEach(el => {
+        el.textContent = el.dataset.priceNew;
+        el.removeAttribute('data-price-new');
+    });
+    document.querySelectorAll('[data-price-notice]').forEach(el => el.remove());
+}
+
+function initPriceSchedule() {
+    const section = document.querySelector('[data-price-change-at]');
+    if (!section) return;
+
+    const changeAt = Date.parse(section.dataset.priceChangeAt);
+    if (Number.isNaN(changeAt)) return;
+
+    const msLeft = changeAt - Date.now();
+    if (msLeft <= 0) {
+        applyNewPrices();
+    } else if (msLeft < 2147483647) {
+        // setTimeout aceita no máximo ~24,8 dias
+        setTimeout(applyNewPrices, msLeft);
+    }
+}
+
+
+
 // --- Initialization ---
 
 document.addEventListener('DOMContentLoaded', () => {
 
+    initPriceSchedule();
     initSlider();
     initFAQ();
     initVideoFacade();

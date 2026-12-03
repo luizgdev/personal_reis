@@ -1,0 +1,64 @@
+name: Aplicar reajuste de preços
+
+# Fixa no HTML os preços novos (ver scripts/aplicar-reajuste.js).
+# O site já troca os preços sozinho à meia-noite via JavaScript; este
+# workflow torna a troca permanente (HTML, SEO e sitemap) logo em seguida.
+
+on:
+  schedule:
+    # 00:00 de 1º de janeiro em Brasília = 03:00 UTC.
+    # O cron não tem ano: nos anos seguintes o script não acha mais
+    # reajuste agendado e termina sem fazer nada.
+    - cron: '0 3 1 1 *'
+  workflow_dispatch: # permite rodar manualmente pela aba Actions
+
+permissions:
+  contents: write
+
+jobs:
+  aplicar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Verificar se há reajuste pendente
+        id: check
+        run: |
+          if [ -f scripts/aplicar-reajuste.js ] && grep -q 'data-price-change-at' public/index.html; then
+            echo "pending=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "Nenhum reajuste pendente."
+            echo "pending=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Setup Node.js
+        if: steps.check.outputs.pending == 'true'
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Install dependencies
+        if: steps.check.outputs.pending == 'true'
+        run: npm ci
+
+      - name: Aplicar preços novos
+        if: steps.check.outputs.pending == 'true'
+        run: node scripts/aplicar-reajuste.js
+
+      # Remover os avisos tira classes do HTML; o CSS precisa ser regerado
+      # para o "Build check" continuar passando.
+      - name: Build
+        if: steps.check.outputs.pending == 'true'
+        run: npm run build
+
+      - name: Commit e push
+        if: steps.check.outputs.pending == 'true'
+        run: |
+          git rm -q scripts/aplicar-reajuste.js
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public
+          git commit -m "chore: aplica reajuste de preços de 2027"
+          git push

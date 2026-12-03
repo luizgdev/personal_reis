@@ -403,12 +403,19 @@
     </section>
 
     <!-- Seção de Programas de Treino (Pricing) -->
-    <section id="preço" class="py-16 md:py-24 relative">
+    <section id="preço" class="py-16 md:py-24 relative" data-price-change-at="2027-01-01T00:00:00-03:00">
         <div class="container mx-auto px-6">
             <div class="text-center mb-12 md:mb-16" data-aos="fade-up">
                 <p class="text-xs md:text-sm font-bold text-brand-primary uppercase tracking-widest mb-2">Investimento
                 </p>
                 <h2 class="font-sans font-bold text-3xl md:text-4xl lg:text-5xl">Comece sua transformação</h2>
+                <!-- aviso-reajuste:inicio -->
+                <p data-price-notice
+                    class="inline-flex items-center gap-2 mt-6 px-4 py-2 rounded-xl bg-brand-yellow/10 border border-brand-yellow/30 text-brand-yellow text-sm font-medium">
+                    <svg class="icon text-lg shrink-0" aria-hidden="true"><use href="#i-timer"/></svg>
+                    <span>Os valores dos planos presenciais serão reajustados a partir de 1º de janeiro de 2027.</span>
+                </p>
+                <!-- aviso-reajuste:fim -->
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-6xl mx-auto">
@@ -470,9 +477,14 @@
                     </div>
                     <div class="relative bg-brand-dark rounded-[22px] p-8 h-full flex flex-col overflow-hidden">
                         <h3 class="text-gray-400 font-medium uppercase tracking-wider mb-4">Presencial 2x/Semana</h3>
-                        <div class="flex items-baseline mb-8">
-                            <span class="text-4xl font-bold text-white">R$ 399,90</span>
-                            <span class="text-gray-400 ml-2">/mês</span>
+                        <div class="flex flex-col mb-8">
+                            <div class="flex items-baseline">
+                                <span class="text-4xl font-bold text-white" data-price-new="R$ 449,00">R$ 399,90</span>
+                                <span class="text-gray-400 ml-2">/mês</span>
+                            </div>
+                            <!-- aviso-reajuste:inicio -->
+                            <p data-price-notice class="text-sm text-brand-yellow mt-2">A partir de 01/01/2027: R$ 449,00/mês</p>
+                            <!-- aviso-reajuste:fim -->
                         </div>
 
                         <ul class="space-y-4 mb-10 grow">
@@ -494,7 +506,7 @@
                             </li>
                             <li class="flex items-center gap-3 text-gray-300">
                                 <svg class="icon text-brand-blue text-xl shrink-0" aria-hidden="true"><use href="#i-checkmark-circle"/></svg>
-                                <span>20% off no plano em dupla (R$ 319,90 por aluno)</span>
+                                <span data-price-new="20% off no plano em dupla (R$ 359,20 por aluno)">20% off no plano em dupla (R$ 319,90 por aluno)</span>
                             </li>
                         </ul>
 
@@ -518,9 +530,14 @@
                             RECOMENDADO
                         </div>
                         <h3 class="text-gray-400 font-medium uppercase tracking-wider mb-4">Presencial 3x/Semana</h3>
-                        <div class="flex items-baseline mb-8">
-                            <span class="text-4xl font-bold text-white">R$ 539,90</span>
-                            <span class="text-gray-400 ml-2">/mês</span>
+                        <div class="flex flex-col mb-8">
+                            <div class="flex items-baseline">
+                                <span class="text-4xl font-bold text-white" data-price-new="R$ 599,00">R$ 539,90</span>
+                                <span class="text-gray-400 ml-2">/mês</span>
+                            </div>
+                            <!-- aviso-reajuste:inicio -->
+                            <p data-price-notice class="text-sm text-brand-yellow mt-2">A partir de 01/01/2027: R$ 599,00/mês</p>
+                            <!-- aviso-reajuste:fim -->
                         </div>
 
                         <ul class="space-y-4 mb-10 grow">
@@ -542,7 +559,7 @@
                             </li>
                             <li class="flex items-center gap-3 text-gray-300">
                                 <svg class="icon text-brand-blue text-xl shrink-0" aria-hidden="true"><use href="#i-checkmark-circle"/></svg>
-                                <span>20% off no plano em dupla (R$ 431,90 por aluno)</span>
+                                <span data-price-new="20% off no plano em dupla (R$ 479,20 por aluno)">20% off no plano em dupla (R$ 431,90 por aluno)</span>
                             </li>
                         </ul>
 
@@ -566,9 +583,14 @@
                             VIP
                         </div>
                         <h3 class="text-gray-400 font-medium uppercase tracking-wider mb-4">Presencial 5x/Semana</h3>
-                        <div class="flex items-baseline mb-8">
-                            <span class="text-4xl font-bold text-white">R$ 799,90</span>
-                            <span class="text-gray-400 ml-2">/mês</span>
+                        <div class="flex flex-col mb-8">
+                            <div class="flex items-baseline">
+                                <span class="text-4xl font-bold text-white" data-price-new="R$ 849,00">R$ 799,90</span>
+                                <span class="text-gray-400 ml-2">/mês</span>
+                            </div>
+                            <!-- aviso-reajuste:inicio -->
+                            <p data-price-notice class="text-sm text-brand-yellow mt-2">A partir de 01/01/2027: R$ 849,00/mês</p>
+                            <!-- aviso-reajuste:fim -->
                         </div>
 
                         <ul class="space-y-4 mb-10 grow">
@@ -590,7 +612,7 @@
                             </li>
                             <li class="flex items-center gap-3 text-gray-300">
                                 <svg class="icon text-brand-yellow text-xl shrink-0" aria-hidden="true"><use href="#i-checkmark-circle"/></svg>
-                                <span>20% off no plano em dupla (R$ 639,90 por aluno)</span>
+                                <span data-price-new="20% off no plano em dupla (R$ 679,20 por aluno)">20% off no plano em dupla (R$ 639,90 por aluno)</span>
                             </li>
                         </ul>
 
